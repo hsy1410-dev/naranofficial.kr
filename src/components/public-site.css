@@ -2,19 +2,19 @@
 .public-site,
 .loading-screen,
 .fatal-state {
-  --paper: #102b38;
-  --navy: #102b38;
-  --navy-deep: #0b202b;
-  --sky-soft: #163746;
-  --line: #345463;
-  --muted: #b8d1dc;
-  --sky-accent: #23b2e7;
-  --blue: #23b2e7;
-  --blue-hover: #72d2f3;
-  --surface: #193d4e;
-  --surface-hover: #214b5f;
-  --surface-shadow: 0 14px 36px #071b2526;
-  --ink: #f4f9fc;
+  --paper: #251a36;
+  --navy: #251a36;
+  --navy-deep: #1a1229;
+  --sky-soft: #302140;
+  --line: #514061;
+  --muted: #cec1dd;
+  --sky-accent: #bda3ff;
+  --blue: #bda3ff;
+  --blue-hover: #dac8ff;
+  --surface: #352646;
+  --surface-hover: #402f54;
+  --surface-shadow: 0 14px 36px #170e2526;
+  --ink: #f8f4fc;
   background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
@@ -68,10 +68,10 @@
   border-block: 1px solid var(--line);
 }
 .public-site .light-section {
-  --ink: #102b38;
-  --blue: #096f97;
-  --muted: #466272;
-  background: #f1f8fb;
+  --ink: #251a36;
+  --blue: #6a39ad;
+  --muted: #655773;
+  background: #f7f3fb;
   color: var(--ink);
 }
 .public-site :is(a, button, summary):focus-visible {
@@ -79,7 +79,7 @@
 }
 .public-site .button {
   background: var(--sky-accent);
-  color: #102b38;
+  color: #251a36;
   border-color: var(--sky-accent);
   font-weight: 800;
   font-size: 15px;
@@ -94,7 +94,7 @@
 .public-site .button.outline {
   background: transparent;
   color: var(--ink);
-  border-color: #52798a;
+  border-color: #80699a;
 }
 .public-site .button.outline:hover {
   border-color: var(--blue);
@@ -139,7 +139,7 @@
   height: 76px;
   position: sticky;
   top: 0;
-  background: #102b38f5;
+  background: #251a36f5;
   border-bottom: 1px solid #ffffff1c;
   backdrop-filter: blur(16px);
 }
@@ -153,7 +153,7 @@
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
-  color: #e4f0f5;
+  color: #eee7f8;
 }
 .public-site .desktop-nav a:hover,
 .public-site .desktop-nav a.active {
@@ -163,7 +163,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #52798a;
+  border: 1px solid #80699a;
   border-radius: 999px;
   padding: 8px 14px;
   font-size: 15px;
@@ -189,8 +189,8 @@
   position: relative;
   padding: 96px 0 76px;
   background:
-    radial-gradient(ellipse at 92% 0%, #23b2e71c, transparent 47%),
-    radial-gradient(ellipse at 0% 100%, #23b2e719, transparent 46%), #102b38;
+    radial-gradient(ellipse at 92% 0%, #bda3ff1c, transparent 47%),
+    radial-gradient(ellipse at 0% 100%, #bda3ff19, transparent 46%), #251a36;
   border-bottom: 1px solid #ffffff17;
 }
 .hero-copy {
@@ -215,7 +215,7 @@
 .hero-description {
   max-width: 690px;
   margin: 0 auto 36px;
-  color: #c8e0ea;
+  color: #d7cbe6;
   white-space: pre-line;
   font-size: clamp(16px, 1.5vw, 20px);
   line-height: 1.8;
@@ -235,8 +235,8 @@
 }
 .public-site .hero-actions .button:first-child {
   box-shadow:
-    0 0 0 6px #23b2e71c,
-    0 8px 28px #23b2e722;
+    0 0 0 6px #bda3ff1c,
+    0 8px 28px #bda3ff22;
 }
 .hero-hours {
   margin-top: 22px;
@@ -266,7 +266,7 @@
 }
 .quick-links a:hover {
   border-color: var(--blue);
-  background: #23b2e716;
+  background: #bda3ff16;
   transform: translateY(-3px);
 }
 .quick-links svg {
@@ -322,11 +322,11 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   overflow: hidden;
-  border: 1px solid #d5e5ed;
+  border: 1px solid #e4daef;
   border-radius: 16px;
-  color: #102b38;
+  color: #251a36;
   background: #fff;
-  box-shadow: 0 12px 36px #102b3810;
+  box-shadow: 0 12px 36px #251a3610;
   transition:
     transform 0.2s,
     border-color 0.2s;
@@ -336,7 +336,7 @@
   border-color: var(--sky-accent);
 }
 .public-site .lawyer-photo {
-  background: linear-gradient(160deg, #e5f2f8, #c7e3ef);
+  background: linear-gradient(160deg, #eee6f7, #d9c9ed);
 }
 .lawyer-card .lawyer-photo {
   border-radius: 0;
@@ -360,7 +360,7 @@
   min-width: 0;
 }
 .lawyer-card-copy .lawyer-category {
-  color: #096f97;
+  color: #6a39ad;
   font-weight: 700;
   font-size: 13px;
   margin-bottom: 8px;
@@ -372,18 +372,18 @@
 }
 .lawyer-card-copy > p:not(.lawyer-category) {
   font-size: 14px;
-  color: #466272;
+  color: #655773;
 }
 .lawyer-credentials {
   margin: 17px 0 24px;
   padding-left: 17px;
-  color: #4b6879;
+  color: #6c5b7b;
   font-size: 12px;
   line-height: 1.85;
   word-break: keep-all;
 }
 .public-site .lawyer-card-copy .card-link {
-  color: #096f97;
+  color: #6a39ad;
   width: 100%;
 }
 
@@ -417,8 +417,8 @@
   place-items: center;
   border-radius: 12px;
   color: var(--blue);
-  background: #23b2e71a;
-  border: 1px solid #23b2e73b;
+  background: #bda3ff1a;
+  border: 1px solid #bda3ff3b;
   margin-bottom: 18px;
 }
 .public-site .card-kicker {
@@ -451,12 +451,12 @@
 .public-site .rolling-image,
 .public-site .company-card-image,
 .public-site .company-document {
-  background: #e3f1f7;
-  color: #102b38;
+  background: #ede5f6;
+  color: #251a36;
 }
 .public-site .rolling-copy > strong {
   color: var(--blue);
-  background: #23b2e719;
+  background: #bda3ff19;
   border-radius: 5px;
 }
 .public-site .company-card-copy > strong {
@@ -487,13 +487,13 @@
 .public-site .company-phone-icon,
 .public-site .landing-keyword {
   color: var(--blue);
-  background: #23b2e719;
-  border: 1px solid #23b2e74a;
+  background: #bda3ff19;
+  border: 1px solid #bda3ff4a;
 }
 .public-site .company-rich-section {
   max-width: 980px;
   background: #fff;
-  color: #102b38;
+  color: #251a36;
   padding: clamp(24px, 5vw, 64px);
   border-radius: 16px;
   margin-bottom: 70px;
@@ -501,7 +501,7 @@
 
 /* 소개, 상담, FAQ 및 하위 화면 */
 .public-site .promise-visual {
-  background: #102b38;
+  background: #251a36;
   border: 1px solid #ffffff20;
 }
 .public-site .promise-visual > img {
@@ -538,7 +538,7 @@
   border-color: var(--line);
 }
 .public-site .faq-list details[open] {
-  border-color: #23b2e76b;
+  border-color: #bda3ff6b;
 }
 .public-site .faq-list summary {
   font-size: 16px;
@@ -552,7 +552,7 @@
   font-size: 15px;
 }
 .public-site .page-hero {
-  background: radial-gradient(ellipse at 88% 0%, #23b2e718, transparent 55%), var(--paper);
+  background: radial-gradient(ellipse at 88% 0%, #bda3ff18, transparent 55%), var(--paper);
   border-bottom: 1px solid var(--line);
   padding: 30px 0 70px;
   text-align: center;
@@ -602,7 +602,7 @@
 .public-site .pagination button.active {
   background: var(--sky-accent);
   border-color: var(--sky-accent);
-  color: #102b38;
+  color: #251a36;
   font-weight: 800;
 }
 .public-site .result-count,
@@ -611,7 +611,7 @@
   font-size: 14px;
 }
 .public-site .address-visual::after {
-  border-color: #23b2e74a;
+  border-color: #bda3ff4a;
 }
 .public-site .address-visual > svg,
 .public-site .contact-phone,
@@ -640,8 +640,8 @@
 }
 .public-site :is(input, select, textarea) {
   color: var(--ink);
-  background: #102b38;
-  border-color: #426676;
+  background: #251a36;
+  border-color: #68527e;
   font-size: 15px;
 }
 .public-site :is(.company-search, .search-box) input {
@@ -651,7 +651,7 @@
   outline-color: var(--blue);
 }
 .public-site :is(input, textarea)::placeholder {
-  color: #a1c0cf;
+  color: #beaed1;
   font-size: 14px;
 }
 .public-site :is(input, select, textarea):focus {
@@ -684,13 +684,13 @@
   border-radius: 12px;
 }
 .public-site .modal::backdrop {
-  background: #071b25c7;
+  background: #170e25c7;
 }
 .public-site .modal {
   box-shadow: var(--surface-shadow);
 }
 .public-site .contact-banner {
-  background: radial-gradient(ellipse at right, #23b2e71b, transparent 72%), #0d2633;
+  background: radial-gradient(ellipse at right, #bda3ff1b, transparent 72%), #20152f;
   border-block: 1px solid var(--line);
   padding: 68px 0;
   color: var(--ink);
@@ -711,7 +711,7 @@
   letter-spacing: -0.035em;
 }
 .public-site .site-footer {
-  color: #c5dce6;
+  color: #d4c8e0;
   background: var(--navy-deep);
 }
 .public-site .footer-motto {
@@ -734,7 +734,7 @@
 }
 .public-site .footer-related a,
 .public-site .footer-bottom {
-  color: #a9c6d4;
+  color: #bfaed0;
 }
 
 @media (max-width: 1180px) {
@@ -956,7 +956,7 @@
   }
   .public-site .mobile-contact a:last-child {
     background: var(--sky-accent);
-    color: #102b38;
+    color: #251a36;
   }
   .public-site .footer-bottom {
     font-size: 11px;
