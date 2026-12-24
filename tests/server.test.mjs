@@ -6,7 +6,8 @@ import { unlink } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import handler from '../server/handler.mjs'
 import { get, put, publicData } from '../server/store.mjs'
-import { deliver, sheetRow, telegramText } from '../server/integrations.mjs'
+import { deliver, sheetRow, syncSheet, telegramText } from '../server/integrations.mjs'
+import { google } from 'googleapis'
 import { hashPassword, verifyPassword } from '../server/auth.mjs'
 import sharp from 'sharp'
 import { legacyDocument, testDocument } from './fixtures/company-document.mjs'
@@ -114,6 +115,11 @@ test('receipt is durable, idempotent, and explicitly local without credentials',
   assert.equal(changed.response.status, 409)
   const stored = await get('consultationRequests', submitted)
   assert.equal(stored.phone, '01000000000')
+  assert.equal(stored.siteUrl, base)
+  assert.equal(stored.landingUrl, `${base}/`)
+  assert.equal(stored.referrer, '')
+  assert.equal(sheetRow(stored)[16], base)
+  assert.match(telegramText(stored), /이전 사이트 주소: 확인되지 않음/)
   assert.equal(stored.deliveries.telegram.status, 'unconfigured')
   assert.equal(stored.deliveries.sheets.status, 'unconfigured')
   assert(stored.consentAt)
@@ -326,7 +332,13 @@ test('ad attribution survives navigation and is included in notifications and sh
   const stored = await get('consultationRequests', payload.requestId)
   assert.equal(stored.keyword, '검증코인 변호사')
   assert.equal(stored.visitSource, '네이버 파워링크')
+  assert.equal(stored.siteUrl, base)
+  assert.equal(stored.landingUrl, `${base}${payload.landingPath}${payload.queryString}`)
   assert.equal(sheetRow(stored)[12], stored.keyword)
+  assert.deepEqual(sheetRow(stored).slice(15), [payload.referrer, stored.siteUrl, stored.landingUrl])
+  assert(telegramText(stored).includes(`접수 사이트 주소: ${base}`))
+  assert(telegramText(stored).includes(`이전 사이트 주소: ${payload.referrer}`))
+  assert(telegramText(stored).includes(`최초 방문 URL: ${stored.landingUrl}`))
   assert.match(telegramText(stored), /검증코인 변호사/)
   assert.equal((await request('/consultation', 'POST', payload)).response.status, 200)
 })
@@ -392,7 +404,49 @@ test('concurrent delivery retries acquire only one lease', async () => {
 test('sheet rows preserve phone strings and notification size stays bounded', async () => {
   const row = await get('consultationRequests', submitted)
   assert.equal(sheetRow(row)[3], '01000000000')
-  assert(telegramText({ ...row, details: '한'.repeat(4000) }).length < 4096)
+  const longMessage = telegramText({
+    ...row,
+    details: '한'.repeat(4000),
+    referrer: `https://example.com/${'a'.repeat(980)}`,
+    landingUrl: `${base}/?q=${'a'.repeat(2000)}`,
+  })
+  assert(longMessage.length <= 4096)
+  assert(longMessage.includes(`접수 사이트 주소: ${base}`))
+  assert(longMessage.endsWith(`관리자: ${base}/admin`))
+  const legacy = { ...row, siteUrl: undefined, landingUrl: undefined }
+  assert.deepEqual(sheetRow(legacy).slice(16), ['', ''])
+  assert.match(telegramText(legacy), /접수 사이트 주소: 기록 없음/)
+})
+test('sheet sync adds site headers and writes the new columns on append and update', async (t) => {
+  const row = await get('consultationRequests', submitted)
+  const writes = []
+  let existing = false
+  t.mock.method(google, 'sheets', () => ({
+    spreadsheets: {
+      values: {
+        batchGet: async () => ({
+          data: {
+            valueRanges: [
+              { values: existing ? [['접수번호'], [row.id]] : [['접수번호']] },
+              { values: existing ? [['접수 사이트 주소', '최초 방문 URL']] : [] },
+            ],
+          },
+        }),
+        update: async (params) => writes.push(params),
+        append: async (params) => writes.push(params),
+      },
+    },
+  }))
+  await syncSheet(row)
+  assert(writes[0].range.endsWith('!Q1:R1'))
+  assert.deepEqual(writes[0].requestBody.values, [['접수 사이트 주소', '최초 방문 URL']])
+  assert(writes[1].range.endsWith('!A:R'))
+  assert.deepEqual(writes[1].requestBody.values[0].slice(16), [row.siteUrl, row.landingUrl])
+  existing = true
+  await syncSheet(row)
+  assert.equal(writes.length, 3)
+  assert(writes[2].range.endsWith('!A2:R2'))
+  assert.deepEqual(writes[2].requestBody.values, [sheetRow(row)])
 })
 test('logout revokes the session server-side', async () => {
   assert.equal((await request('/admin/logout', 'POST', {})).response.status, 200)

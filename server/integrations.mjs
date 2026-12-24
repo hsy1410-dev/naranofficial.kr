@@ -19,7 +19,8 @@ const statusLabels = {
   completed: '상담 완료',
   closed: '종결',
 }
-// OPERATIONS.md의 시트 A~P 열 순서와 일치해야 합니다. 열을 바꾸면 기존 문서도 함께 맞추세요.
+const siteHeaders = ['접수 사이트 주소', '최초 방문 URL']
+// OPERATIONS.md의 시트 A~R 열 순서와 일치해야 합니다. 기존 열 뒤에 사이트 주소를 추가합니다.
 export function sheetRow(r) {
   return [
     r.id,
@@ -38,21 +39,28 @@ export function sheetRow(r) {
     r.landingPath || '',
     r.queryString || '',
     r.referrer || '',
+    r.siteUrl || '',
+    r.landingUrl || '',
   ]
 }
 export function telegramText(r) {
-  return [
+  const landingUrl = r.landingUrl || '기록 없음'
+  const info = [
     '📩 나란 · 새로운 상담 신청',
     `접수번호: ${r.id}`,
     `성함: ${r.name}`,
     `연락처: ${r.phone}`,
     `분야: ${r.category}`,
+    `접수 사이트 주소: ${r.siteUrl || '기록 없음'}`,
     `유입 경로: ${r.visitSource || '직접 방문'}`,
+    `이전 사이트 주소: ${r.referrer || '확인되지 않음'}`,
+    `최초 방문 URL: ${landingUrl.length > 1000 ? landingUrl.slice(0, 1000) + '…' : landingUrl}`,
     `광고·검색 키워드: ${r.keyword || '없음'}`,
     `연락 가능 시간: ${r.preferredTime || '미지정'}`,
-    `내용: ${r.details.slice(0, 1800) || '미입력'}`,
-    `관리자: ${process.env.SITE_URL || ''}/admin`,
   ].join('\n')
+  const admin = `관리자: ${r.siteUrl || process.env.SITE_URL || ''}/admin`
+  const detailsLimit = Math.max(0, Math.min(1800, 4096 - info.length - admin.length - '\n내용: \n'.length))
+  return `${info}\n내용: ${(r.details || '미입력').slice(0, detailsLimit)}\n${admin}`
 }
 export async function sendTelegram(r) {
   const response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
@@ -82,22 +90,33 @@ export async function syncSheet(r) {
   const sheets = google.sheets({ version: 'v4', auth }),
     spreadsheetId = process.env.GOOGLE_SHEET_ID
   const tab = "'" + (process.env.GOOGLE_SHEET_NAME || '상담접수').replace(/'/g, "''") + "'"
-  const existing = await sheets.spreadsheets.values.get(
-    { spreadsheetId, range: `${tab}!A:A` },
+  const existing = await sheets.spreadsheets.values.batchGet(
+    { spreadsheetId, ranges: [`${tab}!A:A`, `${tab}!Q1:R1`] },
     { timeout: 10000, retry: false },
   )
+  const [ids, headers] = existing.data.valueRanges || []
+  if (siteHeaders.some((header, index) => headers?.values?.[0]?.[index] !== header))
+    await sheets.spreadsheets.values.update(
+      {
+        spreadsheetId,
+        range: `${tab}!Q1:R1`,
+        valueInputOption: 'RAW',
+        requestBody: { values: [siteHeaders] },
+      },
+      { timeout: 10000, retry: false },
+    )
   // 접수번호로 기존 행을 찾아 갱신합니다. 조회와 쓰기는 하나의 원자적 작업이 아닙니다.
-  const row = existing.data.values?.findIndex((v) => v[0] === r.id) ?? -1
+  const row = ids?.values?.findIndex((v) => v[0] === r.id) ?? -1
   // RAW로 기록해 사용자 입력이 시트 수식으로 실행되지 않게 합니다.
   const params = { spreadsheetId, valueInputOption: 'RAW', requestBody: { values: [sheetRow(r)] } }
   if (row >= 0)
     await sheets.spreadsheets.values.update(
-      { ...params, range: `${tab}!A${row + 1}:P${row + 1}` },
+      { ...params, range: `${tab}!A${row + 1}:R${row + 1}` },
       { timeout: 10000, retry: false },
     )
   else
     await sheets.spreadsheets.values.append(
-      { ...params, range: `${tab}!A:P`, insertDataOption: 'INSERT_ROWS' },
+      { ...params, range: `${tab}!A:R`, insertDataOption: 'INSERT_ROWS' },
       { timeout: 10000, retry: false },
     )
   return { message: '접수번호 기준으로 시트에 반영했습니다.' }

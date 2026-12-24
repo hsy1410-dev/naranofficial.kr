@@ -117,7 +117,7 @@ export default async function handler(req, res) {
         return json(res, 200, { id: requestId, localPreview: isLocal() && !firebaseConfigured() })
       }
       await rateLimit('submit:' + clientIp(req), 5, 15 * 60 * 1000)
-      const tracking = await attribution(fields)
+      const tracking = await attribution(fields, req.headers.origin)
       const now = new Date().toISOString()
       const delivery = { status: 'pending', attempts: 0 }
       // 앞선 조회 이후 동시에 도착한 요청도 다시 비교하고, 외부 알림보다 먼저 저장합니다.

@@ -253,7 +253,10 @@ export async function requestPublicData(pathname = '/') {
   return data
 }
 // 토큰에서 복호화한 키워드를 우선하고, 없으면 검색 매개변수와 참조 주소로 유입을 분류합니다.
-export async function attribution(fields) {
+export async function attribution(fields, siteUrl) {
+  const landingUrl = new URL(siteUrl)
+  landingUrl.pathname = fields.landingPath
+  landingUrl.search = fields.queryString
   const params = new URLSearchParams(fields.queryString)
   const token = fields.landingPath.startsWith(powerlinkPrefix())
     ? fields.landingPath.slice(powerlinkPrefix().length).split('?')[0]
@@ -279,6 +282,8 @@ export async function attribution(fields) {
             ? '구글 검색'
             : params.get('utm_source') || (referrerHost ? '외부 사이트' : '직접 방문')
   return {
+    siteUrl,
+    landingUrl: landingUrl.href,
     keyword: keyword.slice(0, 120),
     landingToken: token.slice(0, 800),
     visitSource: visitSource.slice(0, 120),

@@ -72,7 +72,7 @@ export function ContactBanner() {
 }
 export default function Layout() {
   const [menu, setMenu] = useState(false),
-    { pathname, hash } = useLocation(),
+    { pathname, search, hash } = useLocation(),
     { settings, powerlinkPrefix } = useContent()
   const main = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -80,7 +80,7 @@ export default function Layout() {
     captureVisit(powerlinkPrefix)
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname, hash, powerlinkPrefix])
+  }, [pathname, search, hash, powerlinkPrefix])
   useScrollReveal(main, pathname)
   return (
     <div className="public-site">
