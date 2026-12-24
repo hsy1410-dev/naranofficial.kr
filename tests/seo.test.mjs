@@ -146,7 +146,7 @@ test('company detail meta uses the company name, type, summary and canonical URL
     selectedCompany: { ...company, visibility: 'phone' },
   })
   assert.equal(phone.title, '검증코인 전화 상담 안내 | 법무법인 나란')
-  assert.match(phone.description, /전화 상담으로 안내.*1551-7201/)
+  assert.match(phone.description, /전화 상담으로 안내.*1551-9064/)
 })
 
 test('company URLs use the company name and still resolve old ID URLs', () => {
@@ -231,7 +231,7 @@ test('head tags include Open Graph, canonical, feeds, verification and escaped s
   assert.equal(article.headline, '검증코인 - 코인 리딩방 사기 정보')
   assert.equal(article.mainEntityOfPage, 'https://naran.example/companies/' + encodeURIComponent('검증코인'))
   assert.equal(article.dateModified, '2026-10-20T09:30:00.000Z')
-  assert.equal(graph[0].telephone, '1551-7201')
+  assert.equal(graph[0].telephone, '1551-9064')
   const faq = structuredData(pageMeta('/faq', '', data), data, origin)['@graph'].find(
     (n) => n['@type'] === 'FAQPage',
   )

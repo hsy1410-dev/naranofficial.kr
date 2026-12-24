@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Clock, Phone, Search, ChevronLeft, ChevronRig
 import { useContent } from '../lib/content-context'
 import { api, ApiError, errorMessage } from '../lib/api'
 import type { CompanyCase } from '../lib/types'
-import { PageHero, EmptyState, ErrorNotice, KakaoIcon } from '../components/ui'
+import { PageHero, EmptyState, ErrorNotice } from '../components/ui'
 import { ContactBanner } from '../components/Layout'
 import CompanyDocumentView from '../components/CompanyDocument'
 import { hasDocumentContent } from '../../shared/company-document.mjs'
@@ -253,6 +253,8 @@ function CompanyDetail({ id }: { id: string }) {
       </>
     )
   const related = relatedReady ? relatedCompanies(companies, item) : []
+  const phoneNumber = settings.phone.replace(/[^0-9+]/g, '')
+  const showPhoneBanner = phoneNumber === '15519064'
   return (
     <>
       <PageHero
@@ -292,14 +294,31 @@ function CompanyDetail({ id }: { id: string }) {
             피해 사실 상담하기
             <ArrowRight size={18} />
           </Link>
-          <a className="button company-cta-phone" href={`tel:${settings.phone}`}>
-            <Phone size={18} />
-            {settings.phone}
-          </a>
+        </div>
+        <div className="company-cta-contacts" role="group" aria-label="전화 및 카카오톡 상담">
+          {showPhoneBanner ? (
+            <a className="company-cta-image" href={`tel:${phoneNumber}`}>
+              <img
+                src="/images/phone-consultation-banner.png"
+                alt={`전화 상담 ${settings.phone}`}
+                width={1080}
+                height={400}
+              />
+            </a>
+          ) : (
+            <a className="button company-cta-phone" href={`tel:${phoneNumber}`}>
+              <Phone size={18} />
+              {settings.phone}
+            </a>
+          )}
           {settings.kakaoUrl && (
-            <a className="button kakao" href={settings.kakaoUrl} target="_blank" rel="noreferrer">
-              <KakaoIcon />
-              카카오톡으로 문의하기
+            <a className="company-cta-image" href={settings.kakaoUrl} target="_blank" rel="noreferrer">
+              <img
+                src="/images/kakao-consultation-banner.png"
+                alt="법무법인 나란 카카오톡 상담"
+                width={1080}
+                height={400}
+              />
             </a>
           )}
         </div>

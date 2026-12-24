@@ -476,7 +476,7 @@
 .public-site .company-cta-copy > p:last-child {
   color: var(--muted);
 }
-.public-site .company-cta-actions .company-cta-phone {
+.public-site .company-cta-contacts .company-cta-phone {
   color: var(--ink);
   border-color: var(--line);
 }

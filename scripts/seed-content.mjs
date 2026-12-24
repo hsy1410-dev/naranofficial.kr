@@ -270,7 +270,7 @@ writeFileSync(
       articles: [...practices, ...cases, ...guides, ...faqs, ...lawyers],
       settings: {
         name: '법무법인 나란',
-        phone: '1551-7201',
+        phone: '1551-9064',
         email: '',
         address: '서울 송파구 송파대로 167 (문정동 651)',
         branchAddress: '서울특별시 도봉구 도봉로 803, 1층',

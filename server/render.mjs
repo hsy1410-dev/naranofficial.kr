@@ -62,7 +62,7 @@ export async function renderPage(req, res) {
     res.statusCode = 503
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     res.end(
-      '<!doctype html><html lang="ko"><meta charset="utf-8"><title>법무법인 나란</title><body><h1>잠시 후 다시 방문해 주세요.</h1><p>서버에 연결할 수 없습니다. 상담 문의: <a href="tel:15517201">1551-7201</a></p></body></html>',
+      '<!doctype html><html lang="ko"><meta charset="utf-8"><title>법무법인 나란</title><body><h1>잠시 후 다시 방문해 주세요.</h1><p>서버에 연결할 수 없습니다. 상담 문의: <a href="tel:15519064">1551-9064</a></p></body></html>',
     )
   }
 }

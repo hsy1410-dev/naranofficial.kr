@@ -143,9 +143,10 @@
 /* 상세 정보 바로 아래 전체 폭 상담 배너입니다. 하단 공통 배너와 같은 블루 바탕을 씁니다. */
 .company-cta-banner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 48px;
+  gap: 24px 48px;
   margin-bottom: 96px;
   padding: 60px 64px;
   border-radius: 20px;
@@ -183,12 +184,29 @@
   gap: 10px;
   font-size: 14px;
 }
-.company-cta-actions .company-cta-phone {
+.company-cta-contacts {
+  display: grid;
+  flex-basis: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: center;
+  gap: 14px;
+}
+.company-cta-image {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.company-cta-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.company-cta-contacts .company-cta-phone {
   background: transparent;
   color: #deecf6;
   border-color: #47627b;
 }
-.company-cta-actions .company-cta-phone:hover {
+.company-cta-contacts .company-cta-phone:hover {
   background: rgba(255, 255, 255, 0.06);
 }
 .company-back {
